@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -270,51 +270,6 @@ export default function WorkspacePreview({ state }: WorkspacePreviewProps) {
 
   // Dynamic multi-angle sprite image renderer pointing to transparent background PNG assets
   const getItemImageDetails = (itemId: string, rotateZ: number) => {
-    const angle = (rotateZ % 360 + 360) % 360;
-
-    // 1. Chairs (pointing to newly created transparent background PNGs)
-    if (itemId.includes('chair')) {
-      if (angle >= 45 && angle < 135) {
-        return { src: '/img/chair-side.png', flipX: false, isCustom: true };
-      }
-      if (angle >= 135 && angle < 225) {
-        return { src: '/img/chair-back.png', flipX: false, isCustom: true };
-      }
-      if (angle >= 225 && angle < 315) {
-        return { src: '/img/chair-side.png', flipX: true, isCustom: true }; // flip horizontally for left view
-      }
-      return { src: '/img/chair-front.png', flipX: false, isCustom: true };
-    }
-
-    // 2. Desks (pointing to newly created transparent background PNGs)
-    if (itemId.includes('desk')) {
-      if (angle >= 45 && angle < 135) {
-        return { src: '/img/desk-side.png', flipX: false, isCustom: true };
-      }
-      if (angle >= 135 && angle < 225) {
-        return { src: '/img/desk-back.png', flipX: false, isCustom: true };
-      }
-      if (angle >= 225 && angle < 315) {
-        return { src: '/img/desk-side.png', flipX: true, isCustom: true };
-      }
-      return { src: '/img/desk-front.png', flipX: false, isCustom: true };
-    }
-
-    // 3. Monitors (pointing to newly created transparent background PNGs)
-    if (itemId.includes('monitor') || itemId.includes('office-24') || itemId.includes('multimedia') || itemId.includes('gaming') || itemId.includes('apple-studio')) {
-      if (angle >= 45 && angle < 135) {
-        return { src: '/img/monitor-side.png', flipX: false, isCustom: true };
-      }
-      if (angle >= 135 && angle < 225) {
-        return { src: '/img/monitor-back.png', flipX: false, isCustom: true };
-      }
-      if (angle >= 225 && angle < 315) {
-        return { src: '/img/monitor-side.png', flipX: true, isCustom: true };
-      }
-      return { src: '/img/monitor-front.png', flipX: false, isCustom: true };
-    }
-
-    // Default original assets
     const item = getProductById(itemId);
     return { src: item ? item.image : '', flipX: false, isCustom: false };
   };
