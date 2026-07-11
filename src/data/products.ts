@@ -1,7 +1,7 @@
 export interface Product {
   id: string;
   name: string;
-  category: 'table' | 'chair' | 'monitor' | 'stand' | 'accessories';
+  category: 'table' | 'chair' | 'monitor' | 'stand' | 'laptop' | 'sidetable' | 'accessories';
   price: number; // Price in USD per week
   description: string;
   details: string[];
@@ -18,12 +18,13 @@ export interface Product {
 export interface WorkspaceState {
   desk: Product; // Represents the active table
   chair: Product; // Represents the active chair
-  accessories: string[]; // List of selected accessory/monitor/stand IDs
-  zones: string[]; // List of selected extras/zones
+  accessories: string[]; // List of selected accessory/monitor/stand/laptop/sidetable IDs
+  zones: string[]; // List of selected extras/zones (unused, legacy support)
   durationWeeks: number; // 1, 2, 4, 12
   roomScene: 'middle' | 'corner' | 'window';
   wallColor: string;
   renderMode: 'photo' | 'model';
+  customBgUrl?: string;
 }
 
 export const DESKS: Product[] = [
@@ -192,6 +193,86 @@ export const ACCESSORIES: Product[] = [
     }
   },
 
+  // Laptop
+  {
+    id: 'laptop-mac',
+    name: 'MacBook Pro M3 Max',
+    category: 'laptop',
+    price: 20,
+    description: 'Premium space black Apple silicon power laptop.',
+    details: [
+      'Apple M3 Max chip with 16-core CPU and 40-core GPU',
+      'Liquid Retina XDR display with ProMotion technology'
+    ],
+    image: '/laptop/laptopmac.png',
+    visualInfo: {
+      width: 90,
+      height: 65,
+      defaultX: -45,
+      defaultY: -25,
+      zIndex: 22
+    }
+  },
+  {
+    id: 'laptop-win',
+    name: 'Windows Custom Laptop',
+    category: 'laptop',
+    price: 15,
+    description: 'High-performance Windows developer notebook.',
+    details: [
+      'Intel Core i9 processor with GeForce RTX graphics',
+      'High-refresh rate anti-glare developer display'
+    ],
+    image: '/laptop/lap2.png',
+    visualInfo: {
+      width: 90,
+      height: 65,
+      defaultX: 45,
+      defaultY: -25,
+      zIndex: 22
+    }
+  },
+
+  // Sidetable
+  {
+    id: 'sidetable-teak',
+    name: 'Teak Wood Side Table',
+    category: 'sidetable',
+    price: 5,
+    description: 'Authentic local hand-crafted teak wooden side desk.',
+    details: [
+      'Solid Indonesian teak construction',
+      'Adds convenient side storage for drinks and notebooks'
+    ],
+    image: '/sideTable/sideTable1.png',
+    visualInfo: {
+      width: 95,
+      height: 90,
+      defaultX: -120,
+      defaultY: 60,
+      zIndex: 8
+    }
+  },
+  {
+    id: 'sidetable-metal',
+    name: 'Contemporary Metal Side Table',
+    category: 'sidetable',
+    price: 4,
+    description: 'Industrial metal frame round side accent table.',
+    details: [
+      'Rust-proof powder coated iron finish',
+      'Lightweight modular villa furnishing accent'
+    ],
+    image: '/sideTable/sidetable2.png',
+    visualInfo: {
+      width: 90,
+      height: 85,
+      defaultX: 120,
+      defaultY: 60,
+      zIndex: 8
+    }
+  },
+
   // General Accessories
   {
     id: 'acc-purifier-smart',
@@ -267,6 +348,82 @@ export const ACCESSORIES: Product[] = [
       defaultX: -130,
       defaultY: 20,
       zIndex: 22
+    }
+  },
+  {
+    id: 'acc-whiteboard',
+    name: 'Villa Whiteboard',
+    category: 'accessories',
+    price: 5,
+    description: 'Compact rolling write & erase brainstorming board.',
+    details: [
+      'Smooth dry-erase magnetic panel surface',
+      'Sturdy steel wheel stand frame locks'
+    ],
+    image: '/accessories/whiteboard.png',
+    visualInfo: {
+      width: 90,
+      height: 120,
+      defaultX: -160,
+      defaultY: -10,
+      zIndex: 14
+    }
+  },
+  {
+    id: 'acc-mic',
+    name: 'Studio Podcast Microphone',
+    category: 'accessories',
+    price: 6,
+    description: 'Professional USB condenser vocal recording mic.',
+    details: [
+      'Cardioid directional capture pattern details',
+      'Includes premium metal desk base mount support'
+    ],
+    image: '/accessories/mic.png',
+    visualInfo: {
+      width: 50,
+      height: 75,
+      defaultX: 30,
+      defaultY: -35,
+      zIndex: 24
+    }
+  },
+  {
+    id: 'acc-ps5',
+    name: 'PlayStation 5 Console',
+    category: 'accessories',
+    price: 12,
+    description: 'Next-gen gaming console with DualSense controller.',
+    details: [
+      'Play ultra high speed 4K HDR gaming',
+      'Supplied with pre-installed nomad gaming accounts'
+    ],
+    image: '/accessories/ps5.png',
+    visualInfo: {
+      width: 65,
+      height: 90,
+      defaultX: 85,
+      defaultY: -50,
+      zIndex: 20
+    }
+  },
+  {
+    id: 'acc-exercisebike',
+    name: 'Nomad Exercise Bike',
+    category: 'accessories',
+    price: 14,
+    description: 'Villa cardio static fitness training exercise bike.',
+    details: [
+      'Magnetic resistance with smooth silent belt system',
+      'LCD telemetry visual screen metrics'
+    ],
+    image: '/accessories/exercisebike.png',
+    visualInfo: {
+      width: 80,
+      height: 110,
+      defaultX: 180,
+      defaultY: 45,
+      zIndex: 7
     }
   }
 ];
